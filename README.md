@@ -1,28 +1,28 @@
 ﻿# Pesquisa Cidades API
 
-API REST de agregaÃ§Ã£o de dados climÃ¡ticos e geogrÃ¡ficos de cidades brasileiras.
+API REST de agregacao de dados climaticos e geograficos de cidades brasileiras.
 
-## DescriÃ§Ã£o
+## Descricao
 
-Esta API integra mÃºltiplas APIs pÃºblicas para fornecer informaÃ§Ãµes combinadas sobre cidades brasileiras, incluindo dados geogrÃ¡ficos (IBGE) e climÃ¡ticos (CPTEC / Open-Meteo).
+Esta API integra multiplas APIs publicas para fornecer informacoes combinadas sobre cidades brasileiras, incluindo dados geograficos (IBGE) e climaticos (CPTEC / Open-Meteo).
 
 ## Tecnologias
 
 - **Python 3.10+**
-- **FastAPI** â€” framework web
-- **Uvicorn** â€” servidor ASGI
-- **httpx** â€” cliente HTTP assÃ­ncrono
-- **pytest** â€” testes automatizados
+- **FastAPI** - framework web
+- **Uvicorn** - servidor ASGI
+- **httpx** - cliente HTTP assincrono
+- **pytest** - testes automatizados
 
-## PrÃ©-requisitos
+## Pre-requisitos
 
 - Python 3.10 ou superior instalado
 - pip atualizado
 
-## InstalaÃ§Ã£o e ExecuÃ§Ã£o
+## Instalacao e Execucao
 
-```bash
-# 1. Clone o repositÃ³rio
+`ash
+# 1. Clone o repositorio
 git clone https://github.com/LeoRachits/Pesquisa_Cidades.git
 cd Pesquisa_Cidades
 
@@ -35,53 +35,86 @@ venv\Scripts\activate
 # Linux/Mac
 source venv/bin/activate
 
-# 3. Instale as dependÃªncias
+# 3. Instale as dependencias
 pip install -r requirements.txt
 
 # 4. Inicie o servidor
 uvicorn src.main:app --host 0.0.0.0 --port 3000 --reload
-```
+``.
 
-A API estarÃ¡ disponÃ­vel em: `http://localhost:3000`
+A API estara disponivel em: http://localhost:3000
 
-DocumentaÃ§Ã£o automÃ¡tica Swagger: `http://localhost:3000/docs`
+Documentacao automatica Swagger: http://localhost:3000/docs
 
 ## Endpoints
 
 ### Health Check
-```
+``.
 GET /api/v1/health
-```
+``.
 
-### Dados climÃ¡ticos de uma cidade
-```
+### Dados climaticos de uma cidade
+``.
 GET /api/v1/clima/{nome_cidade}
-```
-Exemplo: `GET /api/v1/clima/Fortaleza`
+``.
+Exemplo: GET /api/v1/clima/Fortaleza
 
 ### Listagem de cidades por estado
-```
+``.
 GET /api/v1/cidades/{sigla_uf}?limite=10
-```
-Exemplo: `GET /api/v1/cidades/CE?limite=5`
+``.
+Exemplo: GET /api/v1/cidades/CE?limite=5
 
 ## Executar Testes
 
-```bash
+`ash
 pytest tests/ -v
-```
+``.
+
+## Cidades para Teste
+
+| Cidade | UF |
+|---|---|
+| Fortaleza | CE |
+| Sao Paulo | SP |
+| Rio de Janeiro | RJ |
+| Brasilia | DF |
+| Salvador | BA |
+| Belo Horizonte | MG |
+| Curitiba | PR |
+| Manaus | AM |
 
 ## APIs Externas Utilizadas
 
 | API | Uso |
 |---|---|
-| [Brasil API - CPTEC](https://brasilapi.com.br/docs#tag/CPTEC) | Busca de cidade por nome e dados climÃ¡ticos |
-| [Brasil API - IBGE](https://brasilapi.com.br/docs#tag/IBGE) | Listagem de municÃ­pios por estado |
-| [Open-Meteo](https://open-meteo.com/en/docs) | Dados climÃ¡ticos detalhados por coordenada |
+| [Brasil API - CPTEC](https://brasilapi.com.br/docs#tag/CPTEC) | Busca de cidade por nome |
+| [Brasil API - IBGE](https://brasilapi.com.br/docs#tag/IBGE) | Listagem de municipios por estado |
+| [Open-Meteo](https://open-meteo.com/en/docs) | Geocoding e dados climaticos por coordenada |
+
+## Estrutura do Repositorio
+
+``.
+/
++-- README.md
++-- INTEGRANTES.md
++-- requirements.txt
++-- src/
+|   +-- main.py
+|   +-- services/
+|       +-- cptec.py
+|       +-- ibge.py
+|       +-- meteo.py
++-- tests/
+|   +-- test_clima.py
+|   +-- test_cidades.py
++-- docs/
+    +-- postman_collection.json
+``.
 
 ## Integrantes
 
-| Nome Completo | MatrÃ­cula | Papel |
+| Nome Completo | Matricula | Papel |
 |---|---|---|
 | Sidney de Jesus Felix de Freitas | 2323783 | Desenvolvedor Backend |
-| Leandro GonÃ§alves Nascimento | 2326350 | Desenvolvedor Backend |
+| Leandro Goncalves Nascimento | 2326350 | Desenvolvedor Backend |
