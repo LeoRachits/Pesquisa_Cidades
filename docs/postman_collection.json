@@ -1,0 +1,135 @@
+﻿{
+  "info": {
+    "name": "Pesquisa Cidades API",
+    "_postman_id": "pesquisa-cidades-n703-2026",
+    "description": "Colecao de endpoints da API Pesquisa Cidades â€” N703 Tecnicas de Integracao de Sistemas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "health"]
+        },
+        "description": "Verifica se a API esta operacional."
+      }
+    },
+    {
+      "name": "Clima - Fortaleza (sucesso)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/clima/Fortaleza",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clima", "Fortaleza"]
+        },
+        "description": "Retorna dados climaticos de Fortaleza/CE."
+      }
+    },
+    {
+      "name": "Clima - Sao Paulo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/clima/Sao Paulo",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clima", "Sao Paulo"]
+        }
+      }
+    },
+    {
+      "name": "Clima - Erro 404 (cidade inexistente)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/clima/CidadeInexistente",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clima", "CidadeInexistente"]
+        },
+        "description": "Deve retornar HTTP 404 com codigo CIDADE_NAO_ENCONTRADA."
+      }
+    },
+    {
+      "name": "Clima - Erro 400 (nome muito curto)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/clima/X",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clima", "X"]
+        },
+        "description": "Deve retornar HTTP 400 com codigo NOME_INVALIDO."
+      }
+    },
+    {
+      "name": "Cidades CE - limite 5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/cidades/CE?limite=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "cidades", "CE"],
+          "query": [
+            { "key": "limite", "value": "5" }
+          ]
+        },
+        "description": "Retorna 5 cidades do Ceara."
+      }
+    },
+    {
+      "name": "Cidades SP - default (10)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/cidades/SP",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "cidades", "SP"]
+        }
+      }
+    },
+    {
+      "name": "Cidades - Erro 400 (sigla invalida)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/cidades/ceara",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "cidades", "ceara"]
+        },
+        "description": "Deve retornar HTTP 400 com codigo SIGLA_UF_INVALIDA."
+      }
+    },
+    {
+      "name": "Cidades - Erro 404 (UF inexistente)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/cidades/XX",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "cidades", "XX"]
+        },
+        "description": "Deve retornar HTTP 404 com codigo UF_NAO_ENCONTRADA."
+      }
+    }
+  ]
+}
